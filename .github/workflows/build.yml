@@ -27,21 +27,23 @@ jobs:
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
         with:
-          packages: |
-            platform-tools
-            platforms;android-35
-            build-tools;35.0.0
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
-      - name: Extract Android project
+      - name: Extract project
         run: unzip -o LifeVault.zip -d .
+
+      - name: Check project files
+        run: |
+          ls -la LifeVault
+          test -f LifeVault/gradlew
 
       - name: Make Gradle executable
         working-directory: LifeVault
         run: chmod +x gradlew
 
-      - name: Build Debug APK
+      - name: Build APK
         working-directory: LifeVault
         run: ./gradlew assembleDebug --stacktrace
 
